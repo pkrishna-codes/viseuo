@@ -45,6 +45,8 @@ class EyeMonitor:
         self.ear_history = deque()    # (time, ear) to learn the open-eye EAR
         self.ear_open = None          # this person's normal open-eye EAR
         self._frames = 0
+        self.total_blinks = 0         # since the app started (handy for testing)
+        self.min_ear_ratio = None     # lowest EAR ratio seen recently (for tuning)
 
     def _update_ear_baseline(self, now, ear):
         self.ear_history.append((now, ear))
@@ -93,6 +95,11 @@ class EyeMonitor:
         if ear is not None and self.ear_open:
             ear_ratio = ear / self.ear_open
             closed = closed and ear_ratio < config.EAR_CLOSED_RATIO
+            # Track the deepest eye closure of the last few seconds (slowly forgets)
+            if self.min_ear_ratio is None or ear_ratio < self.min_ear_ratio:
+                self.min_ear_ratio = ear_ratio
+            else:
+                self.min_ear_ratio = min(1.0, self.min_ear_ratio + 0.002)  # ~10 s memory
 
         if not learning:
             self.samples.append((now, closed))
@@ -102,6 +109,7 @@ class EyeMonitor:
                 duration = now - self.closed_since
                 if duration <= config.MAX_BLINK_SECONDS:
                     self.blink_times.append(now)
+                    self.total_blinks += 1
                 self.closed_since = None
 
         # --- Yawns ---
@@ -143,4 +151,6 @@ class EyeMonitor:
             "perclos": perclos,
             "yawns": len(self.yawn_times),
             "eyes_closed_now": self.closed_since is not None,
+            "total_blinks": self.total_blinks,
+            "min_ear_ratio": self.min_ear_ratio,
         }

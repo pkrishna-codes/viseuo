@@ -9,6 +9,7 @@ A privacy-first desktop assistant that uses your laptop webcam to notice signs o
 - Live face tracking (478 landmarks + expression scores) and body pose with MediaPipe
 - Blink rate, PERCLOS (percentage of time eyes are closed) and yawn detection
 - Posture score with personal calibration: slouching, leaning into the screen, leaning sideways
+- Heart rate from the face (rPPG, POS algorithm) with a signal-quality check and live pulse waveform
 
 ## Run it (Windows)
 
@@ -31,6 +32,7 @@ app/
   vision/landmarks.py   one shared MediaPipe pass per frame
   signals/eyes.py       blinks, PERCLOS, yawns, eye aspect ratio
   signals/posture.py    calibrated posture score
+  signals/heart.py      heart rate from skin colour changes (rPPG)
   ui/overlay.py         debug overlay
 scripts/
   download_models.py    fetches the MediaPipe model files
