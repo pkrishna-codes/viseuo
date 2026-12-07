@@ -12,6 +12,11 @@ recordings/
 *.mp4
 *.avi
 
+# MediaPipe model files (downloaded with scripts/download_models.py)
+models/
+*.task
+*.part
+
 # Local database and secrets
 *.db
 .env
