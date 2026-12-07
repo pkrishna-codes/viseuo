@@ -1,0 +1,23 @@
+# Python virtual environment (each person creates their own)
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Datasets and recordings never go to GitHub (too big, and private)
+research/data/
+recordings/
+*.mp4
+*.avi
+
+# Local database and secrets
+*.db
+.env
+
+# Private planning docs (kept locally, not on GitHub)
+*.docx
+
+# Editor settings
+.vscode/
